@@ -1,0 +1,6 @@
+server {
+   listen 3000;
+    location / {
+      proxy_pass http://{{ hostvars[inventory_hostname]['ip_vm2'] }}:80;
+   }
+}

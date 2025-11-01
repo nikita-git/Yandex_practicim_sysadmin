@@ -1,0 +1,21 @@
+---
+linux:  # Группа хостов
+  children:  # Обозначение, что будет подгруппа хостов
+    nginx-proxy:  # Имя подгруппы хостов
+      hosts:  # Узлы группы
+        vm-1:  # Имя машины vm-1 fhm6mqcsrsumpe51uen3
+          ansible_host: 51.250.70.99  # Адрес машины
+          ip_vm2: 192.168.10.17
+    nginx-out:  # Имя подгруппы хостов
+      hosts: # Узлы группы
+        vm-2:  # Имя машины vm-2 fhmd91bda78ebaoo55qb
+          ansible_host: 89.169.153.58 # Адрес машины
+    common:
+      hosts:  # Узлы группы
+        vm-3:  # Имя машины vm-3 fhmemk0gggus3fa8dqlg
+          ansible_host: 51.250.86.153 # Адрес машины
+  vars:  # Переменные, доступные или используемые для всех подгрупп
+    ansible_user: "master"
+    ansible_ssh_private_key_file: "~/.ssh/id_ed25519"
+    connection_protocol: ssh  # тип подключения
+    ansible_become: true  # Становиться ли другим пользователем после подключения

@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for common_packages
+packages_to_install:
+  - aptitude
+  - dnsutils
+  - net-tools
+  - rsync
+  - mc
+  - curl
+  - wget
+  - software-properties-common
+  - openssh-server

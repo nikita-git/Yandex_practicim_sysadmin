@@ -1,0 +1,24 @@
+--- 
+- name: Установка стандартных пакетов
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  roles:
+    - role: common_packages
+  tags:
+    - install_packages
+
+- name: Установка и настройка nginx c кастомной страницей
+  hosts: nginx-out # Будет работать на узлах в группе nginx
+  roles:
+    - role: nginx_out
+  tags:
+    - nginx_out
+
+- name: Установка и настройка nginx c кастомной страницей
+  hosts: nginx-proxy # Будет работать на узлах в группе nginx
+  roles:
+    - role: nginx_proxy
+  tags:
+    - nginx_proxy

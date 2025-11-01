@@ -1,0 +1,18 @@
+#SPDX-License-Identifier: MIT-0
+---
+# apt update
+- name: Run the equivalent of "apt-get update" as a separate step
+  ansible.builtin.apt:
+    update_cache: yes
+
+# tasks file for common_packages
+- name: Установка программ # Имя задачи 
+  apt: # Используемый модуль
+    name: "{{ item }}" # Имя пакета из цикла
+    state: present # Параметр действия. present - установить, absent - удалить
+  loop:
+    - "{{ packages_to_install }}" # Цикл будет перебирать все значения из переменной "packages"
+
+- name: Изменение имени хостов
+  shell: "echo {{ inventory_hostname }} > /etc/hostname"
+  when: "inventory_hostname != ansible_hostname" 
